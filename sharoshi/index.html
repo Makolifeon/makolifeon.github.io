@@ -37,12 +37,12 @@ async function data(n){
 function importPanel(){
  const box=document.createElement('section');
  box.className='panel';
- box.innerHTML='<h2>学習データ</h2><p class="notice" id="importStatus" role="status"></p><label class="outline fileButton">学習データを読み込む<input type="file" accept=".json,application/json" id="studyFile"></label>';
+ box.innerHTML='<h2>学習データ</h2><p class="notice" id="importStatus" role="status"></p><a class="action" href="https://makoto-sharoshi-study.diamond-dogs-te69.chatgpt.site/transfer.html">専用アプリから取り込む</a> <label class="outline fileButton">学習データを読み込む<input type="file" accept=".json,application/json" id="studyFile"></label>';
  root.append(box);
  const status=box.querySelector('#importStatus');
- status.textContent=studyText?'8年分の問題文と選択肢を読み込み済みです。':'個人用のJSONファイルを選ぶと、8年分の問題文と選択肢をこの画面で読めます。';
- box.querySelector('input').onchange=async e=>{
-  const input=e.target,file=input.files[0];if(!file)return;
+ status.textContent=studyText?'8年分の問題文と選択肢を読み込み済みです。':'「専用アプリから取り込む」で8年分の問題文と選択肢を読み込めます。';
+ const input=box.querySelector('input');
+ async function importFile(file){if(!file)return;
   try{
    if(file.size>4*1024*1024)throw Error();
    const {format,years:pack}=JSON.parse(await file.text());
@@ -57,7 +57,12 @@ function importPanel(){
    catch{status.textContent='全624問を読み込みました。このブラウザでは保存できないため、次回は再度読み込んでください。';}
   }catch{status.textContent='読み込めませんでした。第50回〜第57回の学習データ（JSON）を選んでください。';}
   input.value='';
- };
+ }
+ input.onchange=()=>importFile(input.files[0]);
+ if(location.hash.startsWith('#import=')){
+ const payload=location.hash.slice(8);history.replaceState(null,'',location.pathname+location.search);
+ (async()=>{try{if(payload.length>2000000)throw Error();const bytes=Uint8Array.from(atob(payload.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));const decoded=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));await importFile(await decoded.blob());}catch{status.textContent='転送を完了できませんでした。Chromeで再度お試しください。';}})();
+ }
 }
 function home(){
  const all=Object.keys(progress.answers), last=progress.last;
