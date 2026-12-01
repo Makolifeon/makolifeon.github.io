@@ -92,6 +92,37 @@ function quiz(n,t,idx,set){
  document.querySelector('#form').onchange=e=>location.hash=route(n,e.target.value,0);
  document.querySelector('#subject').onchange=e=>location.hash=route(n,t,+e.target.value*(isM?10:1));
  if(isM)document.querySelector('#num').onchange=e=>location.hash=route(n,t,q.subject*10+(+e.target.value));
+ function showTutor(){
+  const panel=document.createElement('details');
+  panel.className='panel';
+  panel.innerHTML='<summary style="cursor:pointer;font-weight:bold">ChatGPTに解答の根拠を質問する</summary>';
+  const focus=document.createElement('select');
+  if(!isM){
+   const label=document.createElement('label');label.textContent='質問する空欄　';
+   focus.add(new Option('すべて','all'));
+   letters.forEach((l,i)=>focus.add(new Option(l+(+values[i]===q.key[i]?'（正解）':'（不正解）'),String(i))));
+   const first=q.key.findIndex((v,i)=>v!==+values[i]);if(first>=0)focus.value=String(first);
+   label.append(focus);panel.append(label);
+  }
+  const draft=document.createElement('textarea');
+  draft.setAttribute('aria-label','編集できる質問文');draft.rows=7;draft.style.cssText='display:block;width:100%;margin:12px 0;font:inherit;padding:10px';
+  function prepare(){
+   const lines=['社労士試験 第'+n+'回（'+year(n)+'） '+forms[t]+' '+subjects[t][q.subject]+' 問'+q.num,...q.prompt];
+   if(isM){
+    q.options.forEach((v,i)=>{if(v)lines.push(letters[i]+'　'+v);});
+    lines.push('私の解答：'+(values[0]||'未選択'),'公表正答：'+(q.key==='※'?'全員正解':q.key.split('･').join(' または ')));
+   }else{
+    letters.forEach((l,i)=>{if(focus.value==='all'||focus.value===String(i))lines.push('空欄'+l+'　私の解答：'+senLabel(i,values[i])+' ／ 公表正答：'+senLabel(i,q.key[i]));});
+   }
+   lines.push('問題原本：'+pdfUrl(n,t)+'#page='+q.page,'正答表：'+pdfUrl(n,'key'),'出題当時の法令を基準に、判断のポイントと根拠を短く教えてください。私の答えと正答が異なる場合は、その違いも説明してください。条文・通達・判例などは確認できた公的出典を示し、資料を確認できないときはその旨を伝えてください。');
+   draft.value=lines.join('\n');
+  }
+  prepare();focus.onchange=prepare;
+  const launch=document.createElement('a');launch.className='action';launch.href='https://chatgpt.com/';launch.target='_blank';launch.rel='noopener noreferrer';launch.textContent='質問をコピーしてChatGPTを開く';
+  const note=document.createElement('p');note.className='notice';note.setAttribute('role','status');note.textContent='開いたチャットに質問文を貼り付けて送信してください。';
+  launch.onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);}catch{draft.focus();draft.select();note.textContent='質問文を長押ししてコピーし、ChatGPTに貼り付けてください。';}};
+  panel.append(draft,launch,note);document.querySelector('#feedback').append(panel);
+ }
  function paint(){
   const inputs=document.querySelector('#answers');
   if(isM){
@@ -104,6 +135,7 @@ function quiz(n,t,idx,set){
   const score=locked?grade(t,q,values):null;
   document.querySelector('#feedback').innerHTML=locked?'<div class="result"><h3>'+(isM?(q.key==='※'?'全員正解':score?'正解':'不正解'):score+' / 5点')+'</h3>'+(isM?(q.key==='※'?'この問題は正答表の取扱いにより全員に加点されます。':'正答　'+q.key.split('･').join(' または ')):letters.map((l,b)=>'<div>'+l+'　'+(+values[b]===q.key[b]?'○':'×')+'　正答 '+safe(senLabel(b,q.key[b]))+'</div>').join(''))+'<div><a class="textlink" target="_blank" rel="noopener" href="'+pdfUrl(n,'key')+'">合格基準・正答を開く</a></div></div>':'';
   document.querySelector('#controls').innerHTML=locked?'<button class="outline" id="retry">解き直す</button>'+(idx+1<qs.length?'<a class="action" href="'+route(n,t,idx+1)+'">次の問題</a>':'<a class="action" href="#year/'+n+'/'+t+'">科目一覧に戻る</a>'):'<button class="action" id="mark">採点する</button>';
+  if(locked)showTutor();
   if(locked){document.querySelector('#retry').onclick=()=>{locked=false;values=Array(total).fill('');paint();};}
   else{document.querySelector('#mark').onclick=()=>{locked=true;progress.answers[id]={values:values.slice(),score:grade(t,q,values),total};persist();if(saveError)document.querySelector('#storage').textContent='このブラウザでは学習記録を保存できません。';paint();document.querySelector('#feedback').scrollIntoView({block:'center'});};sync();}
  }
