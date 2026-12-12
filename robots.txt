@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://makolifeon.github.io/sitemap.xml
