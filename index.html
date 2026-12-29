@@ -27,6 +27,8 @@
 .news .eyebrow{margin-bottom:2px}
 .news h2{font-size:27px;margin:0}
 .news-list{min-width:0;border-bottom:1px solid #d9e5e8}
+.news-empty{margin:0;padding:18px 0;color:#526e7a;font-size:15px;border-top:1px solid #d9e5e8}
+.news-list:has(details) .news-empty{display:none}
 .news summary{display:grid;grid-template-columns:auto 1fr auto;gap:16px;line-height:1.65}
 .news-meta{display:flex;align-items:center;gap:10px;color:#526e7a;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
 .news-meta b{background:#e6f4fa;color:#265d76;border-radius:4px;padding:2px 9px;font-size:12px}
@@ -53,18 +55,7 @@
  <div class="news-heading"><p class="eyebrow">NEWS</p><h2 id="news-heading">お知らせ</h2></div>
  <div><div class="news-list" id="news-list">
   <!-- 新しいお知らせはこの下に日付の新しい順で追加 -->
-  <details>
-   <summary><span class="news-meta"><time datetime="2026-12-30">2026.12.30</time><b>ご案内</b></span><strong>LINEでのご相談方法について</strong><span aria-hidden="true">＋</span></summary>
-   <p><a href="https://lin.ee/yCqL7Pf" target="_blank" rel="noopener noreferrer">公式LINEを友だち追加</a>し、お名前とご相談の概要をお送りください。初回相談は1時間無料・予約制です。当事務所からのご連絡で予約が確定します。</p>
-  </details>
-  <details>
-   <summary><span class="news-meta"><time datetime="2026-12-17">2026.12.17</time><b>活動報告</b></span><strong>申請取次研修の修了証を受領しました</strong><span aria-hidden="true">＋</span></summary>
-   <p>行政書士 𠮷田 真が、出入国在留管理に関する申請取次研修の修了証を受領しました。</p>
-  </details>
-  <details>
-   <summary><span class="news-meta"><time datetime="2026-10-01">2026.10.01</time><b>ご案内</b></span><strong>ライフオン行政書士事務所を開業しました</strong><span aria-hidden="true">＋</span></summary>
-   <p>札幌市西区山の手にライフオン行政書士事務所を開業しました。相続手続きや遺言書の作成を中心に、地域の皆さまのご相談を承ります。<a href="#services">取扱業務を見る</a></p>
-  </details>
+  <p class="news-empty">お知らせはありません</p>
  </div>
  <button type="button" class="news-more" hidden aria-expanded="false" aria-controls="news-list">一覧を見る</button></div>
 </section>
