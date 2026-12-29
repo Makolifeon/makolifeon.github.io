@@ -22,12 +22,76 @@
  body:has(.inquiry-fold[open]) .quick-contact,body:has(nav.open) .quick-contact{display:none}
 }
 #fees h3{font-size:18px;color:#245d73;margin:28px 0 10px}#fees .fee-table{margin:0 0 18px}#fees .fee-table>div{padding:13px 0;align-items:baseline;gap:12px}#fees h4{font-size:16px;font-weight:500;margin:0}#fees .fee-table p{flex-shrink:0;text-align:right;color:#294d5d}#fees .button{max-width:100%;gap:12px} @media(max-width:760px){#fees h4{margin-bottom:4px}#fees .fee-table p{text-align:left}#fees .button{padding:14px 16px}}
+ 
+.news.wrap{padding-block:38px;display:grid;grid-template-columns:20% 1fr;gap:24px}
+.news .eyebrow{margin-bottom:2px}
+.news h2{font-size:27px;margin:0}
+.news-list{min-width:0;border-bottom:1px solid #d9e5e8}
+.news summary{display:grid;grid-template-columns:auto 1fr auto;gap:16px;line-height:1.65}
+.news-meta{display:flex;align-items:center;gap:10px;color:#526e7a;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.news-meta b{background:#e6f4fa;color:#265d76;border-radius:4px;padding:2px 9px;font-size:12px}
+.news-meta em{color:#006792;font:700 11px Arial,sans-serif;letter-spacing:.08em}
+.news details p{margin:0;padding-bottom:18px;line-height:1.9}
+.news a,.news-more{color:#165d7b;text-decoration:underline;text-underline-offset:4px}
+.news-more{background:none;border:none;font:inherit;font-size:14px;cursor:pointer;padding:14px 0;float:right}
+@media(max-width:760px){
+ .news.wrap{grid-template-columns:1fr;gap:12px;padding-block:26px}
+ .news-heading{display:flex;align-items:baseline;gap:12px}
+ .news h2{font-size:23px}
+ .news summary{grid-template-columns:1fr auto;gap:6px 12px;padding:13px 0}
+ .news-meta{grid-column:1}
+ .news summary strong{grid-column:1}
+ .news summary>span:last-child{grid-column:2;grid-row:1/3}
+}
 </style></head><body>
 <header><a class="logo" href="#" aria-label="ライフオン行政書士事務所 ホーム"><img class="brand-image" src="lifeon-logo.png" alt="Life On ライフオン行政書士事務所のロゴ" width="72" height="72"><span class="brand-name">ライフオン行政書士事務所<span class="brand-tagline">遺言と相続の相談窓口</span></span></a><nav aria-label="メインナビゲーション"><a href="#services">ご相談内容</a><a href="#flow">ご相談の流れ</a><a href="fees.html">料金</a><a href="profile.html">行政書士紹介</a><a href="column.html">コラム</a><a href="#faq">よくあるご質問</a><a class="button small" href="#contact">お問い合わせ <span>↗</span></a></nav><button id="menu" aria-label="メニューを開く" aria-expanded="false">☰</button></header>
 <main><section class="hero"><div class="hero-copy"><p class="eyebrow hero-area">札幌エリアの相続・遺言相談</p><p class="hero-note hero-location">札幌市西区・琴似のライフオン行政書士事務所</p><h1>大切な人へ、<span style="display:inline-block">想いをつなぐ。</span></h1><p class="intro">これからの安心を、今から少しずつ。<br>遺言の準備も、相続のお悩みも。<br>あなたの想いを伺うところから、始めます。</p><p class="reservation-note"><strong>初回相談は1時間無料・予約制</strong><br>戸籍や通帳などの資料がそろう前でもご相談いただけます。</p>
 <div class="booking-actions"><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfq7cvGWejq6gwGf9gxUPGejqv013cFm9ikyirLDEMGY1sHUg/viewform" target="_blank" rel="noopener noreferrer" aria-label="初回無料相談を予約する（Googleフォームを別画面で開く）">初回無料相談を予約する <span aria-hidden="true">↗</span></a><a class="button secondary" href="#services">相談内容を見る <span aria-hidden="true">↓</span></a></div>
 <p class="hero-note">当事務所からのご連絡で予約が確定します。</p>
 </div><div class="visual"><svg viewBox="0 0 620 580" role="img" aria-labelledby="scene"><title id="scene">青空の下の家と、想いを届ける手紙のイラスト</title><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5edf5"/><stop offset="1" stop-color="#f4fafb"/></linearGradient></defs><path d="M310 25C465 25 575 142 580 297S484 551 315 555S38 443 38 295S144 25 310 25" fill="url(#sky)"/><circle cx="457" cy="123" r="40" fill="#fffaf0"/><g fill="#fff" opacity=".8"><path d="M82 150q0-25 27-23q12-36 45-15q26-5 30 24q23 0 26 21H82"/><path d="M395 229q0-19 22-18q14-26 35-12q25-4 29 23h20v14H395"/></g><path d="M74 423Q315 360 553 430v51Q300 565 74 459" fill="#c9e0dc"/><path d="M294 434Q385 455 414 533" fill="none" stroke="#f9f8ef" stroke-width="36"/><g><path d="M182 258l120-103l126 103" fill="#709ab0"/><path d="M203 249h202v184H203z" fill="#fffdf6"/><path d="M179 258l124-103l125 103" fill="none" stroke="#426c80" stroke-width="9" stroke-linejoin="round"/><path d="M285 344h42v89h-42" fill="#d7bda0"/><path d="M224 285h46v43h-46zm118 0h42v43h-42z" fill="#bbdce8"/><path d="M247 285v43m-23-22h46m93-21v43m-21-22h42" stroke="#fffdf6" stroke-width="5"/><path d="M371 175v-27h23v47" fill="#709ab0"/></g><g stroke="#749485" stroke-width="7"><path d="M127 425V300m361 143V329"/></g><g fill="#98bdab"><ellipse cx="127" cy="306" rx="38" ry="62"/><ellipse cx="487" cy="339" rx="35" ry="53"/></g><g transform="rotate(-12 170 420)"><rect x="70" y="377" width="187" height="114" rx="8" fill="#fff" stroke="#b5d1df" stroke-width="2"/><path d="M70 384l94 68l93-68m-185 102l63-48m119 48l-64-48" fill="none" stroke="#b5d1df" stroke-width="2"/><path d="M158 431c-25-19-5-34 6-21c12-14 32 2 6 23l-6 5z" fill="#91bdce"/></g><g fill="#fff"><path d="M488 290l8-13l8 13l-8 13z"/><circle cx="98" cy="222" r="5"/></g></svg><div class="visual-label">あなたと、ご家族のこれからに。</div></div><span class="scroll">SCROLL —</span></section>
+<section id="news" class="news wrap" aria-labelledby="news-heading">
+ <div class="news-heading"><p class="eyebrow">NEWS</p><h2 id="news-heading">お知らせ</h2></div>
+ <div><div class="news-list" id="news-list">
+  <!-- 新しいお知らせはこの下に日付の新しい順で追加 -->
+  <details>
+   <summary><span class="news-meta"><time datetime="2026-12-30">2026.12.30</time><b>ご案内</b></span><strong>LINEでのご相談方法について</strong><span aria-hidden="true">＋</span></summary>
+   <p><a href="https://lin.ee/yCqL7Pf" target="_blank" rel="noopener noreferrer">公式LINEを友だち追加</a>し、お名前とご相談の概要をお送りください。初回相談は1時間無料・予約制です。当事務所からのご連絡で予約が確定します。</p>
+  </details>
+  <details>
+   <summary><span class="news-meta"><time datetime="2026-12-17">2026.12.17</time><b>活動報告</b></span><strong>申請取次研修の修了証を受領しました</strong><span aria-hidden="true">＋</span></summary>
+   <p>行政書士 𠮷田 真が、出入国在留管理に関する申請取次研修の修了証を受領しました。</p>
+  </details>
+  <details>
+   <summary><span class="news-meta"><time datetime="2026-10-01">2026.10.01</time><b>ご案内</b></span><strong>ライフオン行政書士事務所を開業しました</strong><span aria-hidden="true">＋</span></summary>
+   <p>札幌市西区山の手にライフオン行政書士事務所を開業しました。相続手続きや遺言書の作成を中心に、地域の皆さまのご相談を承ります。<a href="#services">取扱業務を見る</a></p>
+  </details>
+ </div>
+ <button type="button" class="news-more" hidden aria-expanded="false" aria-controls="news-list">一覧を見る</button></div>
+</section>
+<script>
+(()=>{
+ const entries=Array.from(document.querySelectorAll('#news-list > details'));
+ const more=document.querySelector('#news .news-more');
+ const latest=entries[0]?.querySelector('time');
+ if(latest){
+  const age=Date.now()-Date.parse(latest.dateTime+'T00:00:00+09:00');
+  if(age>=0 && age<14*86400000){
+   const badge=document.createElement('em');
+   badge.textContent='NEW';
+   latest.parentElement.append(badge);
+  }
+ }
+ if(entries.length<=3)return;
+ const toggle=open=>{
+  entries.slice(3).forEach(item=>item.hidden=!open);
+  more.setAttribute('aria-expanded',String(open));
+  more.textContent=open?'最新3件に戻す':'一覧を見る';
+ };
+ toggle(false);
+ more.hidden=false;
+ more.addEventListener('click',()=>toggle(more.getAttribute('aria-expanded')!=='true'));
+})();
+</script>
 <section id="services" class="services"><div class="wrap"><div class="section-top"><div><p class="eyebrow">OUR SERVICES</p><h2>遺言と相続<span style="letter-spacing:0;font-feature-settings:'halt'">、</span>ふたつのご相談。</h2></div><p>あなたの状況に合わせて、<br>次の一歩を一緒に整理します。</p></div><article class="service"><div class="service-icon">✉</div><div><p class="eyebrow">01 / これからに備える</p><h3>遺言作成に向けたご相談</h3><p>大切な人に、何を、どのように伝えたいか。<br>あなたの希望を整理するところから始めます。</p><ul><li>自宅を配偶者に残したい</li><li>子どもがいないので、遺言で甥や姪に財産を残したい</li><li>公正証書遺言を作るために何を準備すればよいか知りたい</li></ul><details><summary>ご相談内容を詳しく見る <span>＋</span></summary><p>ご家族への想いや財産についての希望を伺い、作成の目的、準備する情報、次に確認することを整理します。実際に担当する業務の範囲や専門家への相談が必要な内容は、個別にご案内します。</p></details><p><strong>遺言執行業務：要相談</strong><br>遺言の内容や財産・手続きの状況を確認し、対応の可否・業務範囲・費用を個別にご案内します。遺言書作成支援の基本報酬には含まれません。<a href="fees.html#will-execution">詳しくは料金ページをご覧ください。</a></p><a class="adviser-link" href="#contact">遺言の相談方法を選ぶ →</a></div></article><article class="service"><div class="service-icon house">⌂</div><div><p class="eyebrow">02 / 今のお悩みを整理する</p><h3>相続に関するご相談</h3><p>手続きのこと、書類のこと、相談先のこと。<br>今取り組むことを、ひとつずつ確認します。</p><ul><li>親が亡くなり、銀行の手続きで何から始めるか迷っている</li><li>相続に必要な戸籍をどこまで集めるか知りたい</li><li>遠方に住んでいて、札幌の実家に残った書類を整理したい</li></ul><details><summary>ご相談内容を詳しく見る <span>＋</span></summary><p>現在の状況とお困りごとを伺い、ご家族・財産・書類に関する情報、必要な手続きや相談先を整理します。具体的な支援内容と担当範囲は、ご相談時に確認します。</p></details><a class="adviser-link" href="#contact">相続の相談方法を選ぶ →</a></div></article></div></section>
 
 <section id="flow" class="flow"><div class="wrap"><p class="eyebrow">FIRST STEP</p><h2>ご相談から完了までの流れ</h2><div class="steps"><article><span>01</span><h3>お問い合わせ・ご予約</h3><p>フォーム・LINE・電話・メールのいずれかで、ご相談内容と希望日時をお知らせください。当事務所からの連絡をもって予約が確定します。</p></article><article><span>02</span><h3>初回相談・状況の整理</h3><p>初回相談は1時間無料です。ご希望やご家族・財産の状況を伺い、必要な資料と手続きを整理します。資料がそろっていなくてもご相談いただけます。</p></article><article><span>03</span><h3>お見積り・ご契約</h3><p>業務の範囲、報酬、別途必要な実費、進め方をご説明します。内容をご確認いただき、正式にご契約いただいてから着手します。</p></article><article><span>04</span><h3>手続き・完了報告・精算</h3><p>進捗をお伝えしながら調査・書類作成・手続きを進めます。完了時は結果と書類をご案内し、報酬・実費・お預り金の明細に基づいて精算します。</p></article></div><p>追加の作業や費用が必要な場合は、着手前に内容・金額をご説明し、ご確認をいただきます。所要期間は、ご依頼内容や資料の取得状況、関係機関の対応等に応じて個別にご案内します。</p><a class="button" href="fees.html">料金・支援範囲を確認する <span aria-hidden="true">↗</span></a></div></section>
